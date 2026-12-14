@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyShare – Study Resource Sharing Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- LOGIN AND SIGNUP -->
+    <section id="authScreen" class="auth-screen">
+        <div class="auth-art">
+            <div class="logo"><span class="logo-icon">✎</span> StudyShare</div>
+            <h1>Share notes.<br>Learn together.</h1>
+            <p>Upload your PDFs, notes and favourite links, and find what your classmates have shared, all in one cosy place.</p>
+            <div class="floating-cards">
+                <span class="float-card pdf">📄 DBMS Unit 2.pdf</span>
+                <span class="float-card note">📝 OS Short Notes</span>
+                <span class="float-card link">🔗 MDN Web Docs</span>
+            </div>
+        </div>
+
+        <div class="auth-card">
+            <h2 id="authTitle">Welcome back</h2>
+            <p class="auth-subtitle" id="authSubtitle">Log in to continue to your library.</p>
+
+            <form id="loginForm">
+                <label for="loginEmail">Email</label>
+                <input id="loginEmail" type="email" placeholder="you@college.edu" required>
+
+                <label for="loginPassword">Password</label>
+                <input id="loginPassword" type="password" placeholder="Your password" required>
+
+                <button type="submit" class="btn btn-primary full">Log In</button>
+                <p class="switch-text">New here? <button type="button" class="link-button" id="showSignup">Create an account</button></p>
+            </form>
+
+            <form id="signupForm" class="hidden">
+                <label for="signupName">Full name</label>
+                <input id="signupName" type="text" placeholder="Your name" required>
+
+                <label for="signupEmail">Email</label>
+                <input id="signupEmail" type="email" placeholder="you@college.edu" required>
+
+                <label for="signupCourse">Course &amp; year</label>
+                <input id="signupCourse" type="text" placeholder="e.g. B.Tech CSE, 2nd year" required>
+
+                <label for="signupPassword">Password</label>
+                <input id="signupPassword" type="password" placeholder="At least 6 characters" minlength="6" required>
+
+                <button type="submit" class="btn btn-primary full">Sign Up</button>
+                <p class="switch-text">Already have an account? <button type="button" class="link-button" id="showLogin">Log in</button></p>
+            </form>
+
+            <p id="authMessage" class="auth-message"></p>
+            <p class="demo-hint">Admin demo: <strong>admin@studyshare.com</strong> / <strong>admin123</strong></p>
+        </div>
+    </section>
+
+    <!-- MAIN APPLICATION -->
+    <div id="appScreen" class="hidden">
+
+        <!-- TOP NAVIGATION -->
+        <header class="navbar">
+            <div class="logo"><span class="logo-icon">✎</span> StudyShare</div>
+
+            <nav class="nav-links">
+                <button class="nav-link active" data-view="all">Library</button>
+                <button class="nav-link" data-view="mine">My Uploads</button>
+                <button id="adminLink" class="nav-link hidden" data-view="admin">Admin</button>
+            </nav>
+
+            <div class="nav-right">
+                <button id="uploadButton" class="btn btn-primary">＋ Upload</button>
+                <div class="profile-menu">
+                    <button id="avatarButton" class="avatar" aria-label="Open profile menu">S</button>
+                    <div id="profileDropdown" class="dropdown hidden">
+                        <p class="dropdown-name" id="dropdownName">Student</p>
+                        <p class="dropdown-email" id="dropdownEmail"></p>
+                        <button id="openProfile" class="dropdown-item">👤 &nbsp;My profile</button>
+                        <button id="logoutButton" class="dropdown-item danger">↪ &nbsp;Log out</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="container">
+
+            <!-- HERO + SEARCH -->
+            <section id="hero" class="hero">
+                <p class="hero-tag" id="heroTag">📚 YOUR STUDY LIBRARY</p>
+                <h1 id="heroTitle">Hi there! What are we studying today?</h1>
+                <div class="search-bar">
+                    <span>⌕</span>
+                    <input id="searchInput" type="search" placeholder="Search by title, subject or description..." aria-label="Search resources">
+                </div>
+            </section>
+
+            <!-- FILTERS -->
+            <section id="filters" class="filters">
+                <div class="type-tabs" id="typeTabs">
+                    <button class="type-tab active" data-type="all">All</button>
+                    <button class="type-tab" data-type="pdf">📄 PDFs</button>
+                    <button class="type-tab" data-type="note">📝 Notes</button>
+                    <button class="type-tab" data-type="link">🔗 Links</button>
+                </div>
+                <div class="subject-chips" id="subjectChips"></div>
+            </section>
+
+            <div class="results-bar">
+                <h2 id="resultsTitle">All resources</h2>
+                <span id="resultsCount" class="results-count">0 resources</span>
+            </div>
+
+            <section id="contentArea"></section>
+        </main>
+
+        <footer class="footer">StudyShare · Made for students, by students ♡</footer>
+    </div>
+
+    <!-- UPLOAD MODAL -->
+    <div id="uploadModal" class="modal hidden">
+        <div class="modal-backdrop" data-close></div>
+        <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="uploadHeading">
+            <div class="modal-top">
+                <h2 id="uploadHeading">Share a resource</h2>
+                <button class="close-button" data-close aria-label="Close">×</button>
+            </div>
+
+            <form id="uploadForm">
+                <p class="field-label">What are you sharing?</p>
+                <div class="type-picker">
+                    <label><input type="radio" name="resType" value="pdf" checked><span>📄<br>PDF</span></label>
+                    <label><input type="radio" name="resType" value="note"><span>📝<br>Notes</span></label>
+                    <label><input type="radio" name="resType" value="link"><span>🔗<br>Link</span></label>
+                </div>
+
+                <label for="resTitle">Title</label>
+                <input id="resTitle" type="text" maxlength="80" placeholder="e.g. Data Structures – Unit 3 Notes" required>
+
+                <label for="resSubject">Subject</label>
+                <input id="resSubject" type="text" list="subjectList" maxlength="40" placeholder="Pick or type a subject" required>
+                <datalist id="subjectList"></datalist>
+
+                <label for="resDescription">Description</label>
+                <textarea id="resDescription" rows="3" maxlength="300" placeholder="What does it cover? Which semester or exam is it useful for?" required></textarea>
+
+                <div id="fileField">
+                    <label for="resFile" id="fileLabel">Choose a PDF file</label>
+                    <input id="resFile" type="file" accept=".pdf">
+                    <p class="hint">Max 1.5 MB · files are saved in your browser.</p>
+                </div>
+
+                <div id="linkField" class="hidden">
+                    <label for="resLink">Link URL</label>
+                    <input id="resLink" type="url" placeholder="https://...">
+                </div>
+
+                <p id="uploadError" class="form-error"></p>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-soft" data-close>Cancel</button>
+                    <button type="submit" class="btn btn-primary">Upload</button>
+                </div>
+            </form>
+        </section>
+    </div>
+
+    <!-- PROFILE MODAL -->
+    <div id="profileModal" class="modal hidden">
+        <div class="modal-backdrop" data-close></div>
+        <section class="modal-card small" role="dialog" aria-modal="true" aria-labelledby="profileHeading">
+            <div class="modal-top">
+                <h2 id="profileHeading">My profile</h2>
+                <button class="close-button" data-close aria-label="Close">×</button>
+            </div>
+
+            <div class="profile-summary">
+                <span id="profileAvatar" class="avatar large">S</span>
+                <div>
+                    <strong id="profileSummaryName">Student</strong>
+                    <p id="profileStats">0 uploads · 0 downloads</p>
+                </div>
+            </div>
+
+            <form id="profileForm">
+                <label for="profileName">Full name</label>
+                <input id="profileName" type="text" required>
+
+                <label for="profileEmail">Email</label>
+                <input id="profileEmail" type="email" disabled>
+
+                <label for="profileCourse">Course &amp; year</label>
+                <input id="profileCourse" type="text" required>
+
+                <label for="profileBio">About me</label>
+                <textarea id="profileBio" rows="2" maxlength="150" placeholder="A line about you (optional)"></textarea>
+
+                <div class="modal-actions">
+                    <span id="profileMessage" class="saved-text"></span>
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </div>
+            </form>
+        </section>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
